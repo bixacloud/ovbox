@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OVBox - OpenVPN 3 Manager</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    </div>
+
+    </div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <h1>OpenVPN 3 Manager</h1>
+                </div>
+                <div class="language-selector">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                        <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    <select id="languageSelect" class="language-select">
+                        <option value="en">🇺🇸 English</option>
+                        <option value="vi">🇻🇳 Tiếng Việt</option>
+                        <option value="zh">🇨🇳 中文</option>
+                        <option value="ko">🇰🇷 한국어</option>
+                        <option value="ja">🇯🇵 日本語</option>
+                        <option value="fr">🇫🇷 Français</option>
+                        <option value="de">🇩🇪 Deutsch</option>
+                        <option value="th">🇹🇭 ไทย</option>
+                        <option value="id">🇮🇩 Indonesia</option>
+                        <option value="ms">🇲🇾 Melayu</option>
+                        <option value="ru">🇷🇺 Русский</option>
+                        <option value="tl">🇵🇭 Filipino</option>
+                    </select>
+                </div>
+                <div class="status-indicator">
+                    <div class="status-dot" id="statusDot"></div>
+                    <span id="statusText">Disconnected</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Profiles Section -->
+            <section class="card profiles-section">
+                <div class="card-header">
+                    <h2>VPN Profiles</h2>
+                    <div class="button-group">
+                        <button class="btn btn-secondary" id="refreshBtn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Refresh
+                        </button>
+                        <label for="fileInput" class="btn btn-primary" style="cursor: pointer; margin: 0;">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    Import Profile
+</label>
+<input type="file" id="fileInput" accept=".ovpn" style="display: none;">
+                    </div>
+                </div>
+                <div class="profiles-list" id="profilesList">
+                    <div class="empty-state">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <polyline points="14 2 14 8 20 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <p>No profiles imported yet</p>
+                        <p class="hint">Click "Import Profile" to get started</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Connection Control -->
+            <section class="card control-section">
+                <div class="card-header">
+                    <h2>Connection Control</h2>
+                </div>
+                <div class="control-content">
+                    <div class="connection-info" id="connectionInfo">
+                        <p>Select a profile to connect</p>
+                    </div>
+                    
+                    <!-- Mode Selector -->
+                    <div class="mode-selector">
+                        <label class="mode-label">Connection Mode</label>
+                        <select id="connectMode" class="connect-mode-select">
+                            <option value="default">Standard Mode</option>
+                            <option value="persist" selected>Stable Mode (Recommended)</option>
+                            <option value="restart">Auto-Reconnect Mode</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Action Buttons -->
+                    <div class="control-buttons">
+                        <button class="btn btn-connect" id="connectBtn" disabled>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                                <polygon points="10 8 16 12 10 16 10 8" fill="currentColor"/>
+                            </svg>
+                            <span>Connect</span>
+                        </button>
+                        <button class="btn btn-disconnect" id="disconnectBtn" disabled>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                                <rect x="9" y="9" width="6" height="6" fill="currentColor"/>
+                            </svg>
+                            <span>Disconnect</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Log Section -->
+            <section class="card log-section">
+                <div class="card-header">
+                    <h2>Activity Log</h2>
+                    <button class="btn btn-secondary btn-small" id="clearLogBtn">Clear</button>
+                </div>
+                <div class="log-content" id="logContent">
+                    <div class="log-entry">
+                        <span class="log-time">Ready</span>
+                        <span class="log-message">Application started</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="i18n.js"></script>
+    <script src="renderer.js"></script>
+    <!-- About Dialog -->
+    <div id="aboutDialog" class="dialog-overlay" style="display: none;">
+        <div class="dialog-content">
+            <div class="dialog-header">
+                <h2 data-i18n="about">About</h2>
+                <button class="dialog-close" onclick="closeAboutDialog()">×</button>
+            </div>
+            <div class="dialog-body">
+                <div style="text-align: center; padding: 20px;">
+                    <h1 style="color: #7c3aed; margin-bottom: 10px;">OVBox</h1>
+                    <p data-i18n="version">Version</p>
+                    <p style="margin: 5px 0;">1.0.0</p>
+                    <p data-i18n="description" style="margin: 20px 0;">OpenVPN 3 GUI Manager for Linux</p>
+                    <div style="margin-top: 20px;">
+                        <a href="#" onclick="openExternal(event, 'https://ovbox.tech')" style="color: #7c3aed; display: block; margin: 10px 0;">
+                            <span data-i18n="website">Website</span>: ovbox.tech
+                        </a>
+                        <a href="#" onclick="openExternal(event, 'https://github.com/bixacloud/ovbox')" style="color: #7c3aed; display: block; margin: 10px 0;">
+                            GitHub: github.com/bixacloud/ovbox
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+            <div class="dialog-body">
+                <div style="text-align: center; padding: 20px;">
+                    <h1 style="color: #7c3aed; margin-bottom: 10px;">OVBox</h1>
+                    <p data-i18n="version">Version</p>
+                    <p style="margin: 5px 0;">1.0.0</p>
+                    <p data-i18n="description" style="margin: 20px 0;">OpenVPN 3 GUI Manager for Linux</p>
+                    <div style="margin-top: 20px;">
+                        <a href="#" onclick="openExternal(event, 'https://ovbox.tech')" style="color: #7c3aed; display: block; margin: 10px 0;">
+                            <span data-i18n="website">Website</span>: ovbox.tech
+                        </a>
+                        <a href="#" onclick="openExternal(event, 'https://github.com/bixacloud/ovbox')" style="color: #7c3aed; display: block; margin: 10px 0;">
+                            GitHub: github.com/bixacloud/ovbox
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Auth Dialog -->
+    <div id="authDialog" class="dialog-overlay" style="display: none;">
+        <div class="dialog-content">
+            <div class="dialog-header">
+                <h2 data-i18n="authRequired">Authentication Required</h2>
+                <button class="dialog-close" onclick="closeAuthDialog()">×</button>
+            </div>
+            <div class="dialog-body">
+                <form id="authForm" style="padding: 20px;">
+                    <div style="margin-bottom: 15px;">
+                        <label data-i18n="username" style="display: block; margin-bottom: 5px; font-weight: 500;">Username</label>
+                        <input type="text" id="authUsername" class="auth-input" required autocomplete="username" style="width: 100%; padding: 10px; border: 1px solid #374151; border-radius: 6px; background: #1f2937; color: #f3f4f6; font-size: 14px;">
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <label data-i18n="password" style="display: block; margin-bottom: 5px; font-weight: 500;">Password</label>
+                        <input type="password" id="authPassword" class="auth-input" required autocomplete="current-password" style="width: 100%; padding: 10px; border: 1px solid #374151; border-radius: 6px; background: #1f2937; color: #f3f4f6; font-size: 14px;">
+                    </div>
+                    <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                        <button type="button" class="btn btn-secondary" onclick="closeAuthDialog()" data-i18n="cancel">Cancel</button>
+                        <button type="submit" class="btn btn-primary" data-i18n="connect">Connect</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
